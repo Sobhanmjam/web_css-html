@@ -1,0 +1,74 @@
+{% extends "auctions/layout.html" %}
+
+{% block body %}
+    <h2>{{ listing.title }}</h2>
+    
+
+    <p>{{ listing.description }}</p>
+
+    <p>Starting Bid: $ {{ listing.starting_bid }}</p>
+    <p>Highest bid: $ {{ highest_bid }}</p>
+
+{% if not listing.is_active %}
+    {% if winner %}
+        <h3>Winner: {{ winner.bidder.username }}</h3>
+    {% else %}
+        <p>Auction closed. No bids were placed.</p>
+    {% endif %}
+{% endif %}
+
+    {% if user == listing.owner and listing.is_active %}
+
+        <form action="{% url 'close_auction' listing.id %}" method="POST">
+            {% csrf_token %}
+
+            <button type="submit">Close Auction</button>
+        </form>
+    {% endif %}
+    
+
+   {% if user.is_authenticated and listing.owner != user and listing.is_active %}
+        <form action="{% url 'add_bid' listing.id %}" method="POST">
+
+            {% csrf_token %}
+            <input type="number" name="bid" step="0.01" min="0.01" placeholder="your bid" required>
+
+            <button type="submit">Place Bid</button> 
+        </form>
+    {% endif %}
+    <p> category: {{ listing.category }}</p>
+ 
+    {% if user.is_authenticated %}
+        <a href ="{% url 'add_watchlist' listing.id %}">Add to watchlist</a>
+    {% endif %}
+
+    {% if listing.image_url %}
+        <img src="{{ listing.image_url}}" alt="{{ listing.title }}">
+    {% endif %}
+
+
+<h3>Comments</h3>
+
+{% for comment in listing.comments.all %}
+
+        <p>
+ <strong>{{ comment.author.username }}
+ </strong>: {{ comment.content }}
+        </p>
+
+   {% empty %}
+   <p>No comments yet.</p>
+
+{% endfor %}
+
+{% if user.is_authenticated %}
+        <form action="{% url 'add_comment' listing.id%}" method="POST">
+
+            {% csrf_token%}
+            <textarea name="content" placeholder="Write a comment..." required></textarea>
+
+            <button type="submit">Add a Comment</button>
+        </form>
+{% endif %}
+
+{% endblock %}

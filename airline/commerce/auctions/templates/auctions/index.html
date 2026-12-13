@@ -1,0 +1,32 @@
+{% extends "auctions/layout.html" %}
+
+{% block body %}
+    <h2>Active Listings</h2>
+
+    <h3>Categories</h3>
+    <ul>
+        {% for category in categories %}
+            {% if category %}
+                <li>
+                        <a href="{% url 'category' category %}">{{ category }}</a>
+                </li>
+            {% endif %}
+        {% endfor %}
+    </ul>
+{% for listing in listings %}
+    <div>
+        <h3>
+            <a href="{% url 'listing' listing.id %}">{{ listing.title }}</a>            
+            </h3>
+
+        <p>{{ listing.description }}</p>
+
+        <p>Starting Bid: $ {{listing.starting_bid }}</p>
+
+        <p>category: {{ listing.category }}</p>
+
+    </div>
+{% empty %}
+    <p>No active listing available.</p>
+{% endfor %}
+{% endblock %}
