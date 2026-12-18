@@ -1,3 +1,4 @@
-__pycashe__/
+__pycache__/
 *.py[cod]
-db.sqlite3
+*.sqlite3
+.venv/
