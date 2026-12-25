@@ -1,0 +1,127 @@
+body {
+    background-color: #f5f6;
+    font-family: Arial, sans-serif;
+    color: #222;
+}
+.container {
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 20px;
+}
+h2 {
+    margin-bottom: 25px;
+    color: #222;
+}
+button {
+    border: none;
+    border-radius: 6px;
+    padding: 8px 16px;
+    cursor: pointer;
+    background-color: #2563eb;
+    color: white;
+}
+button:hover {
+    opacity: 0.85;
+}
+a {
+    color: #2563eb;
+    text-decoration: none;
+}
+a:hover {
+    text-decoration: underline;
+}
+.post {
+    background-color: white;
+    padding: 20px;
+    margin-bottom: 18px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    border: 1px solid #e5e7eb;
+}
+.post h5 {
+    margin-top: 0;
+    margin-bottom: 12px;
+    font-size: 16px;
+}
+.post p {
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+.post small {
+    color: #888;
+    display: black;
+    margin-top: 12px;
+}
+.like-button {
+    background-color: #2563eb;
+    margin-right: 8px;
+}
+.like-button:hover {
+    background-color: #1d4ed8;
+}
+.edit-button {
+    background-color: #64748b;
+    margin-top: 10px;
+}
+.edit-button:hover {
+    background-color: #475569;
+}
+.like-count {
+    font-weight: bold;
+    color: #444;
+}
+textarea {
+    width: 100%;
+    min-height: 100px;
+    padding: 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    box-sizing: border-box;
+    font-family: inherit;
+    font-size: 15px;
+    resize: vertical;
+    margin-bottom: 12px;
+}
+textarea:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.12);
+}
+input {
+    padding: 10px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    margin-bottom: 12px;
+}
+.navbar {
+    background-color: #1e293b;
+    padding: 15px 25px;
+    border-radius: 8px;
+}
+.navbar a {
+    color: white;
+    margin-right: 18px;
+    font-weight: 500;
+}
+navbar a:hover {
+    color: #93c5fd;
+    text-decoration: none;
+}
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin: 25px 0;
+}
+.pagination a {
+    padding: 8px 14px;
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+}
+.pagination a:hover {
+    background-color: #2563eb;
+    color: white;
+}

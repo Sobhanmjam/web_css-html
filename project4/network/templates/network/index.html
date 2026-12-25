@@ -1,0 +1,56 @@
+{% extends "network/layout.html" %}
+
+{% block body %}
+    <h2>All posts</h2>
+
+    {% if user.is_authenticated %}
+        <form method="post" action="{% url 'index' %}">
+            {% csrf_token %}
+            <textarea name="content" placeholder="What's on your mind?"></textarea>
+            <input type="submit" value="Post">
+        </form>
+    {% endif %}
+
+    {% for post in page_obj %}
+        <div class="post">
+
+            <h5>
+                <a href="{% url 'profile' post.user.username %}">{{ post.user.username }}</a>
+            </h5>
+            <p>{{ post.content }}</p>
+
+
+            {% if user.is_authenticated %}
+                <button class="like-button" data-id="{{ post.id }}">
+                    {% if post.id in liked_posts %}Unlike{% else %}Like{% endif %}
+                </button>
+                <span class="like-count">{{ post.like.count }}</span>
+            {% endif %}
+
+            {% if user == post.user %}
+                <button class="edit-button" data-id="{{ post.id }}">Edit</button>
+            {% endif %}
+
+            <small>{{ post.timestamp }}</small>
+
+        </div>
+
+        <hr>
+
+        {% empty %}
+            <p>No posts yet.</p>
+        {% endfor %}
+
+        <div>
+            {% if page_obj.has_previous%}
+                <a href="?page={{ page_obj.previous_page_number }}">Previous</a>
+            {% endif %}
+
+            <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+
+            {% if page_obj.has_next %}
+            <a href="?page={{ page_obj.next_page_number }}">Next</a>
+            {% endif%}
+
+        </div>
+{% endblock %}

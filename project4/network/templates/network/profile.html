@@ -1,0 +1,64 @@
+{% extends "network/layout.html" %}
+
+{% block body %}
+
+    <h2>{{ profile_user.username }}</h2>
+    <p>Followers: {{ followers_count }}</p>
+    <p>Following: {{ following_count }}</p>
+
+    {% if user.is_authenticated and user != profile_user %}
+
+        {% if is_following %}
+
+            <form action="{% url 'unfollow' profile_user.username %}" method="post">
+
+                {% csrf_token %}
+                <button type="submit">Unfollow</button>
+            </form>
+
+        {% else %}
+
+        <form action="{% url 'follow' profile_user.username %}" method="post">
+
+                {% csrf_token %}
+                <button type="submit">follow</button>
+            </form>
+
+        {% endif %}
+    
+    {% endif %}
+
+    <p>Posts: {{ profile_user.posts.count }}</p>
+    <p>followers: {{ profile_user.followers.count }}</p>
+    <p>folloing: {{ profile_user.folloing.count }}</p>
+
+    <hr>
+
+    <h3>Posts</h3>
+
+    {% for post in posts %}
+        <div class="post">
+            <p>{{ post.content }}</p>
+
+
+            {% if user.is_authenticated %}
+                <button class="like-button" data-id="{{ post.id }}">
+                    {% if post.id in liked_posts %}Unlike{% else %}Like{% endif %}
+                </button>
+                <span class="like-count">{{ post.likes.count }}</span>
+            {% endif %}
+
+            {% if user == post.user %}
+                <button class="edit-button" data-id="{{ post.id }}">Edit</button>
+            {% endif %}
+
+            <small>{{ post.timestamp }}</small>
+        </div>
+
+        <hr>
+
+    {% empty %}
+        <p>No posts yet.</p>
+    {% endfor%}
+
+{% endblock %}
